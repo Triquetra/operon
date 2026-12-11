@@ -3515,6 +3515,7 @@
 		"untitledTask": "(sem título)"
 	},
 	"filterSets": {
+		"embedAsOf": "Em {{date}}",
 		"tabLabel": "Filtros",
 		"tabDesc": "Configure as subtarefas da visualização de filtros, os filtros dinâmicos e os filtros salvos reutilizáveis.",
 		"behaviorTitle": "Comportamento da Visualização de Filtro",

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### New
+
+- **Embedded filters** can pin the day their relative dates use: add `asOf: 2026-11-11` to an `operon` code block and every relative condition in the saved filter — including date grouping, sorting, and **Tracked time** windows — is measured against that day for this block only. The saved filter is unchanged, one filter can show today in your current note and a past day in an archived one, and the block marks itself **As of** that date instead of refreshing at midnight.
+
 ### Validation
 
 ## [4.10.1] - 2026-12-11

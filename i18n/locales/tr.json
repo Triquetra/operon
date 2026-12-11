@@ -3515,6 +3515,7 @@
 		"untitledTask": "(başlıksız)"
 	},
 	"filterSets": {
+		"embedAsOf": "{{date}} itibarıyla",
 		"tabLabel": "Filtreler",
 		"tabDesc": "Filtre görünümünün alt görevlerini, dinamik filtreleri ve yeniden kullanılabilir kayıtlı filtreleri yapılandırın.",
 		"behaviorTitle": "Filtre Görünümü Davranışı",

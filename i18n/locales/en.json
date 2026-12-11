@@ -3515,6 +3515,7 @@
 		"untitledTask": "(untitled)"
 	},
 	"filterSets": {
+		"embedAsOf": "As of {{date}}",
 		"tabLabel": "Filters",
 		"tabDesc": "Configure Filter View subtasks, dynamic filters, and reusable saved filters.",
 		"behaviorTitle": "Filter View Behavior",

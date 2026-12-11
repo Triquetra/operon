@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "de",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "Datei-Unteraufgabe hinzufügen",
@@ -474,6 +474,7 @@
       "edit": "Bearbeiten",
       "editFilter": "Filter bearbeiten",
       "editFilterNamed": "Filter bearbeiten: {{name}}",
+      "embedAsOf": "Stand {{date}}",
       "embedCodeCopied": "Einbettungscode kopiert!",
       "empty": "Keine Filtersätze definiert. Verwende die Schaltfläche unten, um einen hinzuzufügen.",
       "expandGroup": "Gruppe aufklappen",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "Vorschau untergeordneter Aufgaben umschalten"
     }
   },
-  "sourceVersion": "82651ea1e74a6310358bbc11d9fc3467ab0f9654f3239603077ba05b5b7adcbb"
+  "sourceVersion": "ef0e36be240ed0651914857d7f71730b77b1c1e5331d69e18af7958e3bb784db"
 }

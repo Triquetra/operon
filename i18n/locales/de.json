@@ -3515,6 +3515,7 @@
 		"untitledTask": "(unbenannt)"
 	},
 	"filterSets": {
+		"embedAsOf": "Stand {{date}}",
 		"tabLabel": "Filter",
 		"tabDesc": "Unteraufgaben in der Filteransicht, dynamische Filter und wiederverwendbare gespeicherte Filter konfigurieren.",
 		"behaviorTitle": "Verhalten der Filteransicht",

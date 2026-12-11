@@ -3515,6 +3515,7 @@
 		"untitledTask": "（無標題）"
 	},
 	"filterSets": {
+		"embedAsOf": "截至 {{date}}",
 		"tabLabel": "篩選器",
 		"tabDesc": "設定篩選檢視的子任務、動態篩選器及可重複使用的已儲存篩選器。",
 		"behaviorTitle": "篩選檢視行為",

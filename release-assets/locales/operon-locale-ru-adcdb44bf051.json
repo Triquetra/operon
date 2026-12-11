@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "ru",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "Добавить файловую подзадачу",
@@ -474,6 +474,7 @@
       "edit": "Редактировать",
       "editFilter": "Редактировать фильтр",
       "editFilterNamed": "Редактировать фильтр: {{name}}",
+      "embedAsOf": "По состоянию на {{date}}",
       "embedCodeCopied": "Код встраивания скопирован!",
       "empty": "Наборы фильтров не определены. Используйте кнопку ниже, чтобы добавить один.",
       "expandGroup": "Развернуть группу",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "Переключить предпросмотр потомков"
     }
   },
-  "sourceVersion": "83fb0f243f5550e67f71434725fb55bc09f8a81c2a26c9b8a13a13fd375c3aa0"
+  "sourceVersion": "233bf967e9a7b131ea05891eb8f12f96afccffe18dc967b0d1566443708f3e66"
 }

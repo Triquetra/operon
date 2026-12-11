@@ -31,6 +31,7 @@ try {
   createDiv(options){return this.createEl('div',options);}
   createSpan(options){return this.createEl('span',options);}
   querySelector(selector){return this.children.find(el=>el.cls.split(' ').includes(selector.slice(1)))??this.children.map(el=>el.querySelector(selector)).find(Boolean)??null;}
+  setText(text){this.text=String(text);}
   setAttribute(key,value){this.attrs[key]=value;}
   getAttribute(key){return this.attrs[key]??null;}
   addEventListener(event,listener){this.listeners[event]=listener;}
@@ -54,8 +55,8 @@ try {
  const prepareTaskSortContext=noop,createProjectSerialScopeFilterResolver=noop;
  const getFilterGroupDisplayLabel=noop,renderGroupHeader=noop,runAsyncAction=noop,asyncHandler=noop;
  const getTableFilePropertyIndex=()=>({getSnapshot:(_tasks,indexGeneration)=>{generation=indexGeneration;return {signature:''};}});
- const evaluateFilterSet=(filter,tasks,priorities,pinned,pipelines,options)=>evaluateFlat(filter,tasks,priorities,pinned,pipelines,{...options,today});
- const evaluateFilterSetGrouped=(filter,tasks,priorities,pinned,pipelines,options)=>evaluateGrouped(filter,tasks,priorities,pinned,pipelines,{...options,today});
+ const evaluateFilterSet=(filter,tasks,priorities,pinned,pipelines,options)=>evaluateFlat(filter,tasks,priorities,pinned,pipelines,{...options,today:options?.today??today});
+ const evaluateFilterSetGrouped=(filter,tasks,priorities,pinned,pipelines,options)=>evaluateGrouped(filter,tasks,priorities,pinned,pipelines,{...options,today:options?.today??today});
  const buildFilterTaskRowElement=task=>Object.assign(new Element(),{taskId:task.operonId});
  const reconcileFilterTaskSurface=(target,next)=>{target.children=next.children;target.rendered=generation;target.renders++;};
  class IntersectionObserver {
@@ -71,8 +72,8 @@ try {
  class Notice {}
  `;
  const outfile=path.join(dir,'test.mjs');
- await build({stdin:{contents:prelude+declarations.join('\n')+'\nexport {copyFilterSetEmbedCode};',resolveDir:root,loader:'ts'},outfile,bundle:true,format:'esm',platform:'node',logLevel:'silent',alias:{obsidian:path.join(root,'scripts/test-support/obsidian.ts')}});
- const {registerEmbedFilterProcessor:register,refreshEmbedFilters:refresh,Element,setToday,modalFilters,copyFilterSetEmbedCode,copied}=await import(pathToFileURL(outfile).href);
+ await build({stdin:{contents:prelude+declarations.join('\n')+'\nexport {copyFilterSetEmbedCode,parseFilterReference};',resolveDir:root,loader:'ts'},outfile,bundle:true,format:'esm',platform:'node',logLevel:'silent',alias:{obsidian:path.join(root,'scripts/test-support/obsidian.ts')}});
+ const {registerEmbedFilterProcessor:register,refreshEmbedFilters:refresh,Element,setToday,modalFilters,copyFilterSetEmbedCode,copied,parseFilterReference}=await import(pathToFileURL(outfile).href);
  const group=(logic,children)=>({id:logic,logic,children});
  const condition=(field,operator,value,fieldType='date')=>({id:field,field,operator,fieldType,...(value===undefined?{}:{value})});
  const filter=(rootGroup=group('all',[]),options={})=>({id:'fs_test',name:'Test',rootGroup,conditions:[],matchLogic:rootGroup.logic,sorts:[],...options});
@@ -215,6 +216,49 @@ try {
   assert.deepEqual(second.el.taskIds(),['second']);
   assert.equal(h.writes,0);
   for(const embed of [second,plain,edited])embed.dispose();
+ });
+
+ const allElements=el=>[el,...el.children.flatMap(allElements)];
+ test('asOf pins the day every relative condition is measured against',()=>{
+  const saved=filter(group('all',[condition('dateScheduled','isToday')]));
+  const h=createHarness(saved,[task('match',{dateScheduled:other}),task('today',{dateScheduled:'2026-11-18'})]);
+  setToday('2026-11-18');
+  const pinned=h.mount('filterId: fs_test\nasOf: '+other);
+  assert.deepEqual(pinned.el.taskIds(),['match']);
+  pinned.dispose();
+  const live=h.mount('filterId: fs_test');
+  assert.deepEqual(live.el.taskIds(),['today']);
+  live.dispose();
+  setToday('2026-11-18');
+ });
+ test('a pinned block does not register the midnight day refresh',()=>{
+  const pinned=setup();
+  const h=createHarness(filter(),[]);
+  const embed=h.mount('filterId: fs_test\nasOf: 2026-11-11');
+  assert.equal(embed.child.dayRefresh,undefined);
+  const live=createHarness(filter(),[]).mount('filterId: fs_test');
+  assert.equal(typeof live.child.dayRefresh,'function');
+  embed.dispose();live.dispose();pinned.dispose();
+ });
+ test('a pinned block shows its As-of marker and a live block does not',()=>{
+  const h=createHarness(filter(),[]);
+  const embed=h.mount('filterId: fs_test\nasOf: 2026-11-11');
+  const chip=allElements(embed.el).find(el=>typeof el.cls==='string'&&el.cls.includes('operon-embed-as-of-chip'));
+  assert.ok(chip,'expected an as-of chip');
+  assert.equal(chip.text,'As of 2026-11-11');
+  embed.dispose();
+  const live=createHarness(filter(),[]).mount('filterId: fs_test');
+  assert.equal(allElements(live.el).some(el=>typeof el.cls==='string'&&el.cls.includes('operon-embed-as-of-chip')),false);
+  live.dispose();
+ });
+ test('asOf parsing accepts quotes, rejects invalid and repeated values, and coexists with date keys',()=>{
+  assert.equal(parseFilterReference('filterId: fs_test\nasOf: "2026-11-11"').asOf,'2026-11-11');
+  assert.equal(parseFilterReference('filterId: fs_test').asOf,undefined);
+  assert.deepEqual(parseFilterReference('filterId: fs_test\nasOf: not-a-date'),{error:'invalidEmbedDate',field:'asOf'});
+  assert.deepEqual(parseFilterReference('filterId: fs_test\nasOf: 2026-11-11\nasOf: 2026-11-12'),{error:'duplicateEmbedDate',field:'asOf'});
+  const both=parseFilterReference('filterId: fs_test\nasOf: 2026-11-11\ndateDue: 2026-11-11');
+  assert.equal(both.asOf,'2026-11-11');
+  assert.equal(both.dateOverrides.dateDue,'2026-11-11');
  });
  await copyFilterSetEmbedCode(filter());
  assert.deepEqual(copied,['```operon\nfilterId: "fs_test"\n```']);

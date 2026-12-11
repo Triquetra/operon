@@ -63,6 +63,25 @@ For example, if the saved filter matches **Scheduled is today OR Priority A**, a
 
 The saved filter stays intact. You can use the same `filterId` with a different date in another block. Remove the date line to use the saved filter's original conditions for that field again.
 
+## Pin the day relative dates use
+
+A date line pins one field. Some lists are not about one field — "due today, plus anything scheduled earlier and still open" is a rule about *today itself*. `asOf` moves the day that every relative condition is measured against, for that block only:
+
+````md
+```operon
+filterId: "fs_2pv2ls9"
+asOf: 2026-11-11
+```
+````
+
+Every relative condition in the saved filter now behaves as if that were today: `is today`, `before today`, `after today`, the days-ago and days-away operators, `this week`, `last week`, `next week`, and the month operators. The same day is used for date grouping and sorting and for the **Tracked time** windows, so a pinned block cannot mix a past day with the present. Conditions with an absolute date are unchanged.
+
+The saved filter is not modified, and each block carries its own value, so one filter can show today's work in your current note and a past day's work in an archived one. Use `dateX:` lines together with `asOf` when a field needs an exact value; for that field the date line wins.
+
+A pinned block shows an **As of** marker so it cannot be mistaken for a live list, and it does not refresh at midnight, because it has no local day to roll over.
+
+`asOf` uses the canonical `YYYY-MM-DD` format and is used once per block. An invalid value shows an error in that block.
+
 ## FAQ
 
 **How do I get the right `filterId`?** Use **Copy embed code** on the filter to insert its ID into the block.

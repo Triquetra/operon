@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "ko",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "파일 하위 작업 추가",
@@ -474,6 +474,7 @@
       "edit": "편집",
       "editFilter": "필터 편집",
       "editFilterNamed": "필터 편집: {{name}}",
+      "embedAsOf": "{{date}} 기준",
       "embedCodeCopied": "임베드 코드를 복사했습니다!",
       "empty": "정의된 필터 세트가 없습니다. 아래 버튼으로 추가하세요.",
       "expandGroup": "그룹 펼치기",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "하위 작업 미리보기 전환"
     }
   },
-  "sourceVersion": "b959bd46a3e8e22f648a3f96272b435126bd96282c6eff529a109d708ffa0f65"
+  "sourceVersion": "89f5c3b6d80480a2402a89d77082b34e6e1c4af07e61687af52fcbd431db1650"
 }

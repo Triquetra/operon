@@ -14791,6 +14791,22 @@ body:not(.is-mobile) .mod-root .workspace-leaf-content[data-type="operon-filter-
 	height: var(--icon-m, 18px);
 }
 
+/* Pinned embed (`asOf:`): the block evaluates relative dates against a fixed day. */
+.operon-embed-as-of-chip {
+	display: inline-flex;
+	align-items: center;
+	height: 24px;
+	padding: 0 8px;
+	border: 1px solid var(--background-modifier-border);
+	border-radius: var(--operon-filter-control-radius, 8px);
+	background: var(--background-secondary);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller, 12px);
+	line-height: 1;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
 /* Header icon buttons — sidebar and embedded filter surfaces */
 .operon-filter-add-btn,
 .operon-filter-settings-btn,

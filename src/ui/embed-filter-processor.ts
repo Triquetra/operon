@@ -138,6 +138,8 @@ interface EmbedFilterReference {
     filterName: string | null;
 	widthPercent: EmbedWidthPercent | null;
 	dateOverrides?: Readonly<EmbedDateOverrides>;
+	/** Calendar day this block renders relative dates against (from `asOf:`). */
+	asOf?: string;
 }
 
 interface EmbedInstance extends FilterSurfaceInstance, EmbedFilterReference {
@@ -155,6 +157,8 @@ export interface FilterSurfaceRenderOptions {
     dynamicRootTaskId?: string;
     onEditFilter?: (filterSet: FilterSet) => void;
     dateOverrides?: Readonly<EmbedDateOverrides>;
+    /** Local calendar day relative operators resolve against; defaults to today. */
+    asOf?: string;
 }
 
 /** Active embeds belong to their MarkdownRenderChild, including cached detached sections. */
@@ -169,7 +173,10 @@ class EmbedFilterRenderChild extends MarkdownRenderChild {
 		super(containerEl);
 	}
 
-	onload(): void { registerFilterDayRefresh(this, this.refresh); }
+	onload(): void {
+		// A pinned block has no local day to roll over; only unpinned embeds refresh at midnight.
+		if (!this.instance.asOf) registerFilterDayRefresh(this, this.refresh);
+	}
 
 	onunload(): void {
 		destroyEmbedFilterInstance(this.instance);
@@ -211,12 +218,13 @@ function destroyEmbedFilterInstance(instance: EmbedInstance): void {
  * - filter: "My Filter Name"
  */
 function parseFilterReference(source: string): EmbedFilterReference
-	| { error: 'invalidEmbedDate' | 'duplicateEmbedDate'; field: EmbedDateField }
+	| { error: 'invalidEmbedDate' | 'duplicateEmbedDate'; field: EmbedDateField | 'asOf' }
 	| null {
     let filterId: string | null = null;
     let filterName: string | null = null;
 	let widthPercent: EmbedWidthPercent | null = null;
 	let dateOverrides: EmbedDateOverrides | undefined;
+	let asOf: string | undefined;
 
     for (const line of source.split('\n')) {
         const trimmed = line.trim();
@@ -229,6 +237,14 @@ function parseFilterReference(source: string): EmbedFilterReference
 		const widthMatch = trimmed.match(/^width:\s*(.*?)\s*$/i);
 		if (widthMatch) widthPercent = parseEmbedWidthPercent(widthMatch[1]);
 
+		const asOfMatch = trimmed.match(/^asOf:\s*(.*?)\s*$/i);
+		if (asOfMatch) {
+			if (asOf !== undefined) return { error: 'duplicateEmbedDate', field: 'asOf' };
+			const parsed = parseEmbedDate(asOfMatch[1]);
+			if (parsed === null) return { error: 'invalidEmbedDate', field: 'asOf' };
+			asOf = parsed;
+		}
+
 		const dateLine = /^(\w+)\s*:\s*(.*)$/u.exec(trimmed);
 		if (!dateLine) continue;
 		const field = getEmbedDateField(dateLine[1]);
@@ -240,7 +256,7 @@ function parseFilterReference(source: string): EmbedFilterReference
     }
 
     if (!filterId && !filterName) return null;
-    return { filterId, filterName, widthPercent, dateOverrides };
+    return { filterId, filterName, widthPercent, dateOverrides, asOf };
 }
 
 function resolveFilterSet(
@@ -327,6 +343,7 @@ function renderEmbed(
         surfaceClassName: 'operon-filter-surface--embed',
         showSettingsButton: true,
         dateOverrides: instance.dateOverrides,
+        asOf: instance.asOf,
     });
 }
 
@@ -362,7 +379,7 @@ export function renderFilterSurface(
 		deps.indexer.getGeneration(),
 		{ keyMappings: deps.getSettings().keyMappings },
 	);
-	const renderSignature = [localToday(), deps.getSettings().calendarWeekStart, deps.getSettings().weeklyNoteFormat,
+	const renderSignature = [options.asOf ?? localToday(), deps.getSettings().calendarWeekStart, deps.getSettings().weeklyNoteFormat,
         getCurrentLang(),
         deps.getSettings().timeFormat,
         deps.getSettings().assigneeImageProperty,
@@ -447,6 +464,8 @@ export function renderFilterSurface(
     const evaluationFilter = applyEmbedDateOverrides(filterSet, options.dateOverrides);
     const filterEvaluationOptions = {
 		getRepeatSkipDates: deps.getRepeatSkipDates,
+		// A pinned block evaluates every relative date against its own day.
+		today: options.asOf,
 		weekStart: deps.getSettings().calendarWeekStart,
 		weekNumbering: localWeekNumbering(deps.getSettings().weeklyNoteFormat),
 		projectSerialScopes: deps.getSettings().projectSerialScopes,
@@ -852,6 +871,13 @@ function renderHeader(
         instance.lastRenderSignature = null;
         renderFilterSurface(instance, filterSet, deps, options);
     });
+
+    if (options.asOf) {
+        const asOfLabel = t('filterSets', 'embedAsOf', { date: options.asOf });
+        const asOfChip = header.createDiv('operon-embed-as-of-chip');
+        asOfChip.setText(asOfLabel);
+        setAccessibleLabelWithoutTooltip(asOfChip, asOfLabel);
+    }
 
     if (options.showSettingsButton !== false) {
         const cogBtn = header.createEl('button', { cls: 'operon-embed-settings-btn operon-task-chip-action' });

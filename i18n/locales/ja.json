@@ -3515,6 +3515,7 @@
 		"untitledTask": "（無題）"
 	},
 	"filterSets": {
+		"embedAsOf": "{{date}} 時点",
 		"tabLabel": "フィルター",
 		"tabDesc": "フィルタービューのサブタスク、動的フィルター、再利用可能な保存済みフィルターを設定します。",
 		"behaviorTitle": "フィルタービューの動作",

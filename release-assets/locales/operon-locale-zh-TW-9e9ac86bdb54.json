@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "zh-TW",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "新增檔案子任務",
@@ -474,6 +474,7 @@
       "edit": "編輯",
       "editFilter": "編輯篩選器",
       "editFilterNamed": "編輯篩選器：{{name}}",
+      "embedAsOf": "截至 {{date}}",
       "embedCodeCopied": "嵌入程式碼已複製！",
       "empty": "未定義任何篩選集。使用下方按鈕新增一個。",
       "expandGroup": "展開分組",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "切換子任務預覽"
     }
   },
-  "sourceVersion": "83d20b3771397411a0ea52ab8e71e98826a1aeb07a19cb0666c67342bc5209ed"
+  "sourceVersion": "deca8be67db45b519d6f0da8eb69f5fd7af800f62eeb452075d0d28fdeb13662"
 }

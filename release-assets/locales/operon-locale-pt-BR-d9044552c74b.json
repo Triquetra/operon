@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "pt-BR",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "Adicionar subtarefa em arquivo",
@@ -474,6 +474,7 @@
       "edit": "Editar",
       "editFilter": "Editar Filtro",
       "editFilterNamed": "Editar filtro: {{name}}",
+      "embedAsOf": "Em {{date}}",
       "embedCodeCopied": "Código de incorporação copiado!",
       "empty": "Nenhum conjunto de filtros definido. Use o botão abaixo para adicionar um.",
       "expandGroup": "Expandir grupo",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "Alternar visualização descendente"
     }
   },
-  "sourceVersion": "3889933b95029d5b585cbe6aaf24506cf5423af5a952ad20443a125a72820835"
+  "sourceVersion": "26585e47b47ad9b46c69a9ca8e7002deac9e545b9b909189db29bc1652ea133a"
 }

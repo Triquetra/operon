@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "tr",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "Dosya Tipi Alt Görev Ekle",
@@ -474,6 +474,7 @@
       "edit": "Düzenle",
       "editFilter": "Filtreyi Düzenle",
       "editFilterNamed": "Filtreyi düzenle: {{name}}",
+      "embedAsOf": "{{date}} itibarıyla",
       "embedCodeCopied": "Gömme kodu kopyalandı!",
       "empty": "Filtre seti tanımlanmadı. Eklemek için aşağıdaki düğmeyi kullan.",
       "expandGroup": "Grubu genişlet",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "Alt görev önizlemesini aç/kapat"
     }
   },
-  "sourceVersion": "1678dd77a84bcb4f2d72383ad7b1614dcf22a9d73244f45bc6e818e856f8c9bc"
+  "sourceVersion": "9bceab0cea76c67857c02117e58996ffa10ec08b4963eb73454141b88228167c"
 }

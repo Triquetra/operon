@@ -3515,6 +3515,7 @@
 		"untitledTask": "（无标题）"
 	},
 	"filterSets": {
+		"embedAsOf": "截至 {{date}}",
 		"tabLabel": "筛选器",
 		"tabDesc": "配置筛选视图的子任务、动态筛选器和可重复使用的已保存筛选器。",
 		"behaviorTitle": "筛选视图行为",

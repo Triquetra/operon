@@ -3515,6 +3515,7 @@
 		"untitledTask": "(senza titolo)"
 	},
 	"filterSets": {
+		"embedAsOf": "Al {{date}}",
 		"tabLabel": "Filtri",
 		"tabDesc": "Configura le sottoattività della vista filtri, i filtri dinamici e i filtri salvati riutilizzabili.",
 		"behaviorTitle": "Comportamento della Vista filtro",

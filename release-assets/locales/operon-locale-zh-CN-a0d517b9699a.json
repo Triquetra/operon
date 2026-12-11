@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "zh-CN",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "添加文件子任务",
@@ -474,6 +474,7 @@
       "edit": "编辑",
       "editFilter": "编辑筛选器",
       "editFilterNamed": "编辑筛选器：{{name}}",
+      "embedAsOf": "截至 {{date}}",
       "embedCodeCopied": "嵌入代码已复制！",
       "empty": "未定义任何筛选集。使用下方按钮添加一个。",
       "expandGroup": "展开分组",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "切换子任务预览"
     }
   },
-  "sourceVersion": "4352b007e20aff804a0fa25483060331605db40df5e479dcee9af8ea9165cf7e"
+  "sourceVersion": "abf6142f6ef6c4cddd5ccfb8fca7f368229e581347ca0647ceed42881a5d241a"
 }

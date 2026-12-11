@@ -3515,6 +3515,7 @@
 		"untitledTask": "(제목 없음)"
 	},
 	"filterSets": {
+		"embedAsOf": "{{date}} 기준",
 		"tabLabel": "필터",
 		"tabDesc": "필터 보기 하위 작업, 동적 필터 및 재사용 가능한 저장 필터를 설정합니다.",
 		"behaviorTitle": "필터 보기 동작",

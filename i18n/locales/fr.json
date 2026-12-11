@@ -3515,6 +3515,7 @@
 		"untitledTask": "(sans titre)"
 	},
 	"filterSets": {
+		"embedAsOf": "Au {{date}}",
 		"tabLabel": "Filtres",
 		"tabDesc": "Configurer les sous-tâches de la vue des filtres, les filtres dynamiques et les filtres enregistrés réutilisables.",
 		"behaviorTitle": "Comportement de la vue de filtre",

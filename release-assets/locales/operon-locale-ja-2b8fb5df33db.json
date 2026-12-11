@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "locale": "ja",
-  "keyCount": 3952,
-  "keyFingerprint": "09ed559f857c8a7f8a772757a37a26b9b5d24027cfe358c528dc39b494b0ce2f",
+  "keyCount": 3953,
+  "keyFingerprint": "2cc3af4953b061b12734a356f08c0ffdeaa346d25bcbdf6f08b100942a91831b",
   "translations": {
     "buttons": {
       "addFileSubtask": "ファイルサブタスクを追加",
@@ -474,6 +474,7 @@
       "edit": "編集",
       "editFilter": "フィルターを編集",
       "editFilterNamed": "フィルターを編集: {{name}}",
+      "embedAsOf": "{{date}} 時点",
       "embedCodeCopied": "埋め込みコードをコピーしました！",
       "empty": "フィルターセットが定義されていません。下のボタンで追加してください。",
       "expandGroup": "グループを展開",
@@ -3997,5 +3998,5 @@
       "toggleDescendantPreview": "子孫プレビューを切り替え"
     }
   },
-  "sourceVersion": "93c992ff2251666fd396ff36dce2710bfa93c5c8725259fa9339433bd4aef551"
+  "sourceVersion": "23b9a87e095837d2abe88d3af815404855d8843b6e2c2b6744900e5d2669e49d"
 }
