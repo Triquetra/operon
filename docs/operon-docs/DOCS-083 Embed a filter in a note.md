@@ -74,7 +74,7 @@ asOf: 2026-11-11
 ```
 ````
 
-Every relative condition in the saved filter now behaves as if that were today: `is today`, `before today`, `after today`, the days-ago and days-away operators, `this week`, `last week`, `next week`, and the month operators. The same day is used for date grouping and sorting and for the **Tracked time** windows, so a pinned block cannot mix a past day with the present. Conditions with an absolute date are unchanged.
+Every relative condition in the saved filter now behaves as if that were today: `is today`, `before today`, `after today`, the days-ago and days-away operators, `this week`, `last week`, `next week`, and the month operators. The same day is used for the **Tracked time** windows, so a pinned block cannot evaluate half of its conditions on a past day and half on the present. Grouping and sorting read each task's stored value and need no reference day. Conditions with an absolute date are unchanged.
 
 The saved filter is not modified, and each block carries its own value, so one filter can show today's work in your current note and a past day's work in an archived one. Use `dateX:` lines together with `asOf` when a field needs an exact value; for that field the date line wins.
 

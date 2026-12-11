@@ -9,8 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### New
 
-- **Embedded filters** can pin the day their relative dates use: add `asOf: 2026-11-11` to an `operon` code block and every relative condition in the saved filter — including date grouping, sorting, and **Tracked time** windows — is measured against that day for this block only. The saved filter is unchanged, one filter can show today in your current note and a past day in an archived one, and the block marks itself **As of** that date instead of refreshing at midnight.
-- **Embedded tables** accept the same `asOf: 2026-11-11` line in an `operon-table` code block, so the preset's relative date conditions, date grouping and sorting, and **Tracked time** windows are measured against that day instead of today. The preset is unchanged, the toolbar marks the block **As of** that date, and a pinned table no longer refreshes at midnight.
+- **Embedded filters** can pin the day their relative dates use: add `asOf: 2026-11-11` to an `operon` code block and every relative condition in the saved filter — including its **Tracked time** windows — is measured against that day for this block only. The saved filter is unchanged, one filter can show today in your current note and a past day in an archived one, and the block marks itself **As of** that date instead of refreshing at midnight.
+- **Embedded tables** accept the same `asOf: 2026-11-11` line in an `operon-table` code block, so the preset's relative date conditions — including its **Tracked time** windows — are measured against that day instead of today. The preset is unchanged, the toolbar marks the block **As of** that date, and a pinned table no longer refreshes at midnight.
 
 ### Validation
 
