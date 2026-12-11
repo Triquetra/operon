@@ -12,9 +12,12 @@ import {
 import {
 	DEFAULT_TABLE_EMBED_DEFAULT_WIDTH_PERCENT,
 	TABLE_EMBED_DEFAULT_WIDTH_PERCENT_OPTIONS,
+	createDefaultTablePreset,
 	normalizeTableEmbedDefaultWidthPercent,
 } from '../src/types/table';
-import { DEFAULT_SETTINGS, migrateSettings, type OperonSettings } from '../src/types/settings';
+import { DEFAULT_SETTINGS, migrateSettings, type FilterSet, type OperonSettings } from '../src/types/settings';
+import type { IndexedTask } from '../src/types/fields';
+import { queryTableRows } from '../src/systems/table-query';
 import {
 	parseTableEmbedReference,
 	resolveTableEmbedShellHeightPx,
@@ -101,17 +104,59 @@ async function run(): Promise<void> {
 	equal(decodedLegacyBackup.payloads['table-global']?.tableEmbedDefaultWidthPercent, undefined, 'old backups preserve the target preference');
 
 	deepEqual(parseTableEmbedReference('presetId: "table-default"'), {
-		presetId: 'table-default', rows: null, widthPercent: null,
+		presetId: 'table-default', rows: null, widthPercent: null, asOf: undefined,
 	});
 	deepEqual(parseTableEmbedReference('presetId: "table-narrow"\nwidth: 50%'), {
-		presetId: 'table-narrow', rows: null, widthPercent: 50,
+		presetId: 'table-narrow', rows: null, widthPercent: 50, asOf: undefined,
 	});
 	deepEqual(parseTableEmbedReference('presetId: "table-last-width"\nwidth: 50%\nwidth: 200%'), {
-		presetId: 'table-last-width', rows: null, widthPercent: 200,
+		presetId: 'table-last-width', rows: null, widthPercent: 200, asOf: undefined,
 	});
 	deepEqual(parseTableEmbedReference('presetId: "table-invalid"\nwidth: 49%'), {
-		presetId: 'table-invalid', rows: null, widthPercent: null,
+		presetId: 'table-invalid', rows: null, widthPercent: null, asOf: undefined,
 	});
+	deepEqual(parseTableEmbedReference('presetId: "table-pinned"\nasOf: 2026-11-11'), {
+		presetId: 'table-pinned', rows: null, widthPercent: null, asOf: '2026-11-11',
+	}, 'a bare asOf pins the reference day');
+	deepEqual(parseTableEmbedReference('presetId: "table-pinned"\nasOf: "2026-11-11"'), {
+		presetId: 'table-pinned', rows: null, widthPercent: null, asOf: '2026-11-11',
+	}, 'a quoted asOf pins the reference day');
+	equal(parseTableEmbedReference('presetId: "table-bad-pin"\nasOf: 2026-02-31'), null, 'an unparsable asOf fails the whole block');
+
+	const pinnedDay = '2026-11-11';
+	const scheduledTodayFilter: FilterSet = {
+		id: 'fs_scheduled_today',
+		name: 'Scheduled today',
+		matchLogic: 'all',
+		conditions: [],
+		sorts: [],
+		rootGroup: {
+			id: 'all',
+			logic: 'all',
+			children: [{ id: 'sched-today', field: 'dateScheduled', fieldType: 'date', operator: 'isToday' }],
+		},
+	};
+	const scheduledTask = (id: string, dateScheduled: string): IndexedTask => ({
+		operonId: id,
+		description: id,
+		checkbox: 'open',
+		fieldValues: { dateScheduled },
+		tags: [],
+		primary: { filePath: `${id}.md`, lineNumber: 0, format: 'inline' },
+		datetimeModified: '',
+		tier: 'hot',
+	});
+	const pinnedPreset = createDefaultTablePreset();
+	const scheduledRows = (today: string): string[] => queryTableRows({
+		preset: pinnedPreset,
+		filterSet: scheduledTodayFilter,
+		tasks: [scheduledTask('pinned-day', pinnedDay), scheduledTask('other-day', '2026-12-01')],
+		priorities: [],
+		settings: DEFAULT_SETTINGS,
+		today,
+	}).rows.map(row => row.operonId);
+	deepEqual(scheduledRows(pinnedDay), ['pinned-day'], 'a pinned table resolves today against its asOf day');
+	deepEqual(scheduledRows('2026-12-01'), ['other-day'], 'the same rows follow whichever day is supplied');
 	equal(parseEmbedWidthPercent('50%', 50), 50);
 	equal(parseEmbedWidthPercent('75%', 50), 75);
 	equal(parseEmbedWidthPercent('200%', 50), 200);

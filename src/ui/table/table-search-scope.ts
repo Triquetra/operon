@@ -137,6 +137,8 @@ export function resolveTableSearchBaseScopeTasks(options: {
 	pinnedCache: PinnedCache | null;
 	weekStart?: OperonSettings['calendarWeekStart'];
 	weekNumbering?: WeekNumbering;
+	/** Local calendar day relative conditions resolve against; defaults to today. */
+	today?: string;
 	projectSerialScopes?: OperonSettings['projectSerialScopes'];
 	pipelines?: OperonSettings['pipelines'];
 	filePropertyContext?: TableFilePropertyQueryContext;
@@ -148,6 +150,7 @@ export function resolveTableSearchBaseScopeTasks(options: {
 		options.priorities,
 		options.pinnedCache,
 		{
+			today: options.today,
 			weekNumbering: options.weekNumbering,
 			weekStart: options.weekStart,
 			projectSerialScopes: options.projectSerialScopes,

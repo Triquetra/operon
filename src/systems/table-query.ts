@@ -118,6 +118,8 @@ export function queryTableRows(options: {
 	priorities: { label: string; color?: string }[];
 	pinnedCache?: PinnedCache | null;
 	weekNumbering?: WeekNumbering;
+	/** Local calendar day relative date conditions resolve against; defaults to today. */
+	today?: string;
 	projectSerialScopes?: readonly ProjectSerialScope[];
 	filePropertyContext?: TableFilePropertyQueryContext;
 	getRepeatSkipDates?: (seriesId: string) => readonly string[];
@@ -143,6 +145,7 @@ export function queryTableRows(options: {
 	const scopedTasks = options.precomputedScopedTasks
 		? [...options.precomputedScopedTasks]
 		: filterTasksForCalendar(filterSet, tasks, priorities, pinnedCache ?? null, {
+			today: options.today,
 			weekNumbering: options.weekNumbering,
 			weekStart: options.settings?.calendarWeekStart,
 			projectSerialScopes: options.projectSerialScopes,

@@ -311,6 +311,7 @@ import {
 	parseEmbedWidthPercent,
 	type EmbedWidthPercent,
 } from './embed-percent-width';
+import { parseEmbedDate } from './embed-filter-dates';
 import {
 	buildTableLocationCellIndexSignature,
 	getTableLocationCellResolver,
@@ -372,6 +373,8 @@ interface EmbedTableInstance {
 	presetId: string;
 	visibleRowsOverride: TableEmbedVisibleRowsOverride | null;
 	widthPercent: EmbedWidthPercent | null;
+	/** Calendar day relative date conditions resolve against; absent means today. */
+	asOf?: string;
 	boundWidthPercent: EmbedWidthPercent | null;
 	hasWidthBinding: boolean;
 	widthCleanup: (() => void) | null;
@@ -516,6 +519,8 @@ export interface TableEmbedReference {
 	presetId: string;
 	rows: TableEmbedVisibleRowsOverride | null;
 	widthPercent: EmbedWidthPercent | null;
+	/** Calendar day this block renders relative dates against (from `asOf:`). */
+	asOf?: string;
 }
 
 export interface TableEmbedSourceContext {
@@ -539,6 +544,7 @@ export function parseTableEmbedReference(source: string): TableEmbedReference | 
 	let presetId: string | null = null;
 	let rows: TableEmbedVisibleRowsOverride | null = null;
 	let widthPercent: EmbedWidthPercent | null = null;
+	let asOf: string | undefined;
 	for (const line of source.split('\n')) {
 		const trimmed = line.trim();
 		const idMatch = trimmed.match(/^presetId:\s*(.+?)\s*$/i);
@@ -547,8 +553,14 @@ export function parseTableEmbedReference(source: string): TableEmbedReference | 
 		if (rowsMatch) rows = parseTableEmbedRowsValue(rowsMatch[1]);
 		const widthMatch = trimmed.match(/^width:\s*(.+?)\s*$/i);
 		if (widthMatch) widthPercent = parseEmbedWidthPercent(widthMatch[1], 50);
+		const asOfMatch = trimmed.match(/^asOf:\s*(.*?)\s*$/i);
+		if (asOfMatch) {
+			asOf = parseEmbedDate(asOfMatch[1]) ?? undefined;
+			// The table embed has no per-field error surface, so a bad pin fails the block.
+			if (!asOf) return null;
+		}
 	}
-	return presetId ? { presetId, rows, widthPercent } : null;
+	return presetId ? { presetId, rows, widthPercent, asOf } : null;
 }
 
 function parseTableEmbedPresetIdValue(value: string | undefined): string | null {
@@ -671,7 +683,7 @@ export function registerEmbedTableProcessor(
 		}
 
 		const sourceContextResolver = (): TableEmbedSourceContext | null => resolveTableEmbedSourceContext(el, ctx);
-		const instance = createEmbedTableInstance(el, tableRef.presetId, tableRef.rows, tableRef.widthPercent, sourceContextResolver);
+		const instance = createEmbedTableInstance(el, tableRef.presetId, tableRef.rows, tableRef.widthPercent, tableRef.asOf, sourceContextResolver);
 		activeTableEmbeds.add(instance);
 		ctx.addChild(new EmbedTableRenderChild(el, instance, () => renderEmbedTable(instance, deps)));
 		renderEmbedTable(instance, deps);
@@ -745,6 +757,7 @@ function createEmbedTableInstance(
 	presetId: string,
 	visibleRowsOverride: TableEmbedVisibleRowsOverride | null,
 	widthPercent: EmbedWidthPercent | null,
+	asOf: string | undefined,
 	sourceContextResolver: (() => TableEmbedSourceContext | null) | null,
 ): EmbedTableInstance {
 	return {
@@ -752,6 +765,7 @@ function createEmbedTableInstance(
 		presetId,
 		visibleRowsOverride,
 		widthPercent,
+		asOf,
 		boundWidthPercent: null,
 		hasWidthBinding: false,
 		widthCleanup: null,
@@ -917,7 +931,10 @@ class EmbedTableRenderChild extends MarkdownRenderChild {
 		super(containerEl);
 	}
 
-	onload(): void { registerFilterDayRefresh(this, this.refresh); }
+	onload(): void {
+		// A pinned block has no local day to roll over.
+		if (!this.instance.asOf) registerFilterDayRefresh(this, this.refresh);
+	}
 
 	onunload(): void {
 		destroyEmbedTableInstance(this.instance);
@@ -1099,6 +1116,7 @@ function renderEmbedTableContents(instance: EmbedTableInstance, deps: EmbedTable
 	}
 	const result = cachedNoSearchResult?.result ?? queryTableRows({
 		weekNumbering: localWeekNumbering(settings.weeklyNoteFormat),
+		today: instance.asOf,
 		sortCacheOwner: instance,
 		preset,
 		filterSet,
@@ -1345,6 +1363,7 @@ function buildEmbedTableRenderSignature(
 		deps.indexer.getGeneration(),
 		deps.getPinnedCache()?.getGeneration() ?? 0,
 		instance.presetId,
+		instance.asOf ?? '',
 		instance.searchQuery.trim().toLocaleLowerCase(),
 		JSON.stringify(instance.searchScope),
 		instance.parentSearchSelection ? `${instance.parentSearchSelection.mode}:${instance.parentSearchSelection.parentId}` : '',
@@ -1472,6 +1491,13 @@ function renderEmbedTableToolbar(
 		},
 	});
 	instance.toolbarLayoutCleanup = composed.disposeLayout;
+	if (instance.asOf) {
+		const asOfLabel = t('filterSets', 'embedAsOf', { date: instance.asOf });
+		const asOfChip = composed.toolbar.createDiv('operon-embed-as-of-chip');
+		asOfChip.setText(asOfLabel);
+		setAccessibleLabelWithoutTooltip(asOfChip, asOfLabel);
+		composed.toolbar.prepend(asOfChip);
+	}
 	return composed.toolbar;
 }
 
@@ -3291,6 +3317,7 @@ function resolveEmbedTableSearchContext(
 		priorities: settings.priorities,
 			pinnedCache: deps.getPinnedCache(),
 			getRepeatSkipDates: deps.getRepeatSkipDates,
+			today: instance.asOf,
 			weekStart: settings.calendarWeekStart,
 			weekNumbering: localWeekNumbering(settings.weeklyNoteFormat),
 			projectSerialScopes: settings.projectSerialScopes,
@@ -3372,6 +3399,7 @@ function resolveEmbedTableSortedSearchBaseRows(
 	};
 	const result = queryTableRows({
 		weekNumbering: localWeekNumbering(input.settings.weeklyNoteFormat),
+		today: instance.asOf,
 		sortCacheOwner: instance,
 		preset: sortedPreset,
 		filterSet: input.filterSet,

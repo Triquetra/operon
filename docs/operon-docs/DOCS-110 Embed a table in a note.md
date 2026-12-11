@@ -43,6 +43,8 @@ Operon replaces the block with the preset's table: its filter, columns, grouping
 
 `width` is optional. A valid local value is any whole-number percentage of at least `50%`, such as `width: 125%` or `width: 300%`; it overrides the global **Default width of embedded tables** setting under **Settings → Operon → Views → Tables → Embedded Tables** for that one code block. The Settings dropdown offers `50%`, `75%`, `100%`, `125%`, `150%`, `175%`, `200%`, `225%`, and `250%`, but those choices do not limit local syntax. Operon keeps the rendered table within the available pane geometry. If `width` is missing or invalid, the global setting applies; its default is `175%`. A valid local `width:` always takes precedence over the global setting.
 
+An `operon-table` block accepts the same optional `asOf:` line as an [[DOCS-083 Embed a filter in a note|embedded filter]] — `asOf: 2026-11-11` measures the preset's relative date conditions, date grouping and sorting, and **Tracked time** windows against that day for this block only — and, unlike `rows` and `width`, an `asOf` value Operon cannot parse makes the block fail as invalid embed syntax.
+
 ## Fast insert command
 
 Use **Insert Operon Table embed** from the command palette when you want a fresh block at the cursor. In the active Markdown editor, Operon inserts the default Table preset's embed block at the cursor, or replaces the current selection with it. The command does not create a preset. If the configured default preset is missing, it uses the first available Table preset.
